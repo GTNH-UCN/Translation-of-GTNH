@@ -5,7 +5,6 @@ paths_to_be_packed = [
     'config',
     'resources',
     'GregTech.lang',
-    'GregTech_US.lang',
     'GTNH介绍.txt',
     'README.md',
 ]
