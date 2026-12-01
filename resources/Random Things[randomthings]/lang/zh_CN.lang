@@ -1,7 +1,7 @@
 tile.playerinterface.name=玩家接口
 tile.creativePlayerInterface.name=创造模式玩家接口
-tile.fluidDisplay.name=液体伪装方块
-tile.advancedFluidDisplay.name=高级液体伪装方块
+tile.fluidDisplay.name=流体伪装方块
+tile.advancedFluidDisplay.name=高级流体伪装方块
 tile.fertilizedDirt.name=沃土
 tile.itemCollector.name=物品收集器
 tile.advancedItemCollector.name=高级物品收集器
