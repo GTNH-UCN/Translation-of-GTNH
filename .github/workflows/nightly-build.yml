@@ -29,7 +29,8 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a') as f:
               print(f'NB_LOCAL_DATE={local_date}', file=f)
               print(f'NB_LOCAL_TIME={local_time}', file=f)
-              print(f'NB_TAG=0-nightly-build/{local_date}', file=f)
+              print(f'NB_LOCAL_DATETIME={local_date}-{local_time.replace(":", "")}', file=f)
+              print(f'NB_TAG=0-nightly-build/{local_date}-{local_time.replace(":", "")}', file=f)
 
       - name: Ensure Temp & Assets Directories
         run: |
@@ -42,7 +43,7 @@ jobs:
       - name: Zip Output
         uses: edgarrc/action-7z@v1
         with:
-          args: 7z a -t7z -mx=9 ./assets/nightly-${{ env.NB_LOCAL_DATE }}.7z ./temp/*
+          args: 7z a -t7z -mx=9 ./assets/nightly-${{ env.NB_LOCAL_DATETIME }}.7z ./temp/*
 
       - name: Push tag
         run: |
@@ -59,10 +60,10 @@ jobs:
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ env.NB_TAG }}
-          name: 每日构建 - ${{ env.NB_LOCAL_DATE }}
+          name: 每日构建 - ${{ env.NB_LOCAL_DATE }} ${{ env.NB_LOCAL_TIME }}
           body: |
             请阅读主页 ReadMe 以获知详细用法
             
             自动构建于 ${{ env.NB_LOCAL_DATE }} ${{ env.NB_LOCAL_TIME }}
           files: |
-            ./assets/nightly-${{ env.NB_LOCAL_DATE }}.7z
+            ./assets/nightly-${{ env.NB_LOCAL_DATETIME }}.7z
